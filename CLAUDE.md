@@ -21,7 +21,7 @@ in Canvas.
 ## Where the course material is
 
 - `exercise/`: the exercises, named by week and order, for example `1-20-modules.md` (`exercise/README.md` is the
-  index). Each ends with reading instructions. Updated from the template with `git pull upstream main`.
+  index). Each ends with reading instructions. Updated from the template with `git pull --no-edit upstream main`.
 - `doc/`: articles and reading instructions, updated the same way.
 - `report/`: the student's weekly reports, one per week (`report/README.md` says how they are written).
 

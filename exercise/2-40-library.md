@@ -9,7 +9,7 @@ course builds on it.
 The full text is still in the history of the repo, if you want to read it. On GitLab:
 https://gitlab.com/mikael-roos/intro-backend/template/-/blob/9adc066767324c9c0382f396d9e5293988764360/exercise/2-40-library.md
 
-Or in your own repo, from its root, after `git pull upstream main`:
+Or in your own repo, from its root, after `git pull --no-edit upstream main`:
 
 ```bash
 git show 9adc066:exercise/2-40-library.md

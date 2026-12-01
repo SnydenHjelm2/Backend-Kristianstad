@@ -1,13 +1,12 @@
 # 3-40 The to-do list in MariaDB: tables, a model and a terminal program (optional)
 
-*Optional.* This exercise and 4-40 move the to-do app in `src/` to the database, with the same structure as Assignment 1
-and 2: the SQL files in `db/`, a model, routes and tests. It is good practice before the assignments. On a faster track,
-skip both: start on the terminal program of Assignment 1 after 3-35; nothing later needs them.
+*Optional.* This exercise moves the to-do app in `src/` to the database, with the same structure as Assignment 1 and
+2: the SQL files in `db/`, a model and tests. It is good practice before the assignments. On a faster track, skip it:
+start on the terminal program of Assignment 1 after 3-35; nothing later needs it.
 
 In 2-50 your to-do list became a JSON API, with the tasks in memory. In this exercise the tasks move to MariaDB. You
 write the tables, a model with the SQL queries as `async` functions, and a terminal program with commands such as
-`task list` and `task show 2`, built as in 3-35. The API stays as it is this week, with the tasks in memory; in 4-40
-the routes get their tasks from the database too, through the functions you write here.
+`task list` and `task show 2`, built as in 3-35. The API stays as it is, with the tasks in memory.
 
 This is what happens, step by step:
 
@@ -62,8 +61,8 @@ erDiagram
   }
 ```
 
-The model, `src/model/task.js`, is the only part of the app that knows the SQL. The commands now, and the routes in
-4-40, call its functions and never write a query of their own.
+The model, `src/model/task.js`, is the only part of the app that knows the SQL. The commands call its functions and
+never write a query of their own.
 
 ## 1. The database and the tables: `setup.sql` and `create.sql`
 
@@ -537,7 +536,7 @@ Added task 6: Buy eggs
 
 Your usage message may have other words. The two failures are the ones on purpose, `42` and `abc`.
 
-Load `create.sql` once more when you are done, so the tests and 4-40 start from the same data.
+Load `create.sql` once more when you are done, so the tests start from the same data.
 
 ## Check and commit
 

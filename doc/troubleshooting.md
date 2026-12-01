@@ -145,10 +145,10 @@ Git does not know whether to merge or rebase your commits with the new ones. Tel
 
 ```bash
 git config --global pull.rebase false
-git pull upstream main
+git pull --no-edit upstream main
 ```
 
-### `git pull upstream main` gives a merge conflict
+### `git pull --no-edit upstream main` gives a merge conflict
 
 You have edited a file the teacher also changed, one in `doc/` or `exercise/`. Take the teacher's version of that file
 and finish the merge:
@@ -161,9 +161,9 @@ git commit
 
 ### `git pull` opens an editor
 
-Git merges the new material with your own commits and asks for a message for the merge commit. The message is fine as
-it is: save and close the editor. If it opens in Vim, type `:wq` and press Enter. To skip the editor, pull with
-`git pull --no-edit upstream main`.
+You pulled without `--no-edit`. Git merges the new material with your own commits and asks for a message for the
+merge commit. The message is fine as it is: save and close the editor. In Vim, type `:wq` and press Enter. Next time,
+pull with `git pull --no-edit upstream main`, and Git writes the message by itself.
 
 ### `Permission denied (publickey)` from `git push` or `ssh -T`
 

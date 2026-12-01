@@ -127,16 +127,16 @@ alone:
 Pull from the root of your repo:
 
 ```bash
-git pull upstream main
+git pull --no-edit upstream main
 ```
 
 Do it now. You get "Already up to date" if nothing is new. If you have a remote of your own, `git push` afterwards
 sends the new material there too.
 
 Later in the course you have commits of your own when you pull. Then Git merges the new material with your work and
-makes a *merge commit*. It may open an editor with a message for it; the message is fine as it is, so save and close
-the editor. If it opens in Vim, type `:wq` and press Enter. To skip the editor, pull with
-`git pull --no-edit upstream main`.
+makes a *merge commit*. `--no-edit` lets Git write the message for it by itself, instead of opening an editor in the
+terminal for you to write one. If you forget it and an editor opens, the message is fine as it is: save and close the
+editor. In Vim, type `:wq` and press Enter.
 
 ## Check and commit
 
@@ -177,13 +177,13 @@ Git does not know whether to merge or rebase your commits with the new ones. Tel
 
 ```bash
 git config --global pull.rebase false
-git pull upstream main
+git pull --no-edit upstream main
 ```
 
 </details>
 
 <details>
-<summary><code>git pull upstream main</code> gives a merge conflict</summary>
+<summary><code>git pull --no-edit upstream main</code> gives a merge conflict</summary>
 
 You have edited a file the teacher also changed, one in `doc/` or `exercise/`. Take the teacher's version
 of that file and finish the merge:
