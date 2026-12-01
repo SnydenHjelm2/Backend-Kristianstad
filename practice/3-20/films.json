@@ -1,0 +1,8 @@
+[
+  { "id": 1, "title": "Spirited Away", "year": 2001, "director_id": 1 },
+  { "id": 2, "title": "My Neighbor Totoro", "year": 1988, "director_id": 1 },
+  { "id": 3, "title": "Lady Bird", "year": 2017, "director_id": 2 },
+  { "id": 4, "title": "Little Women", "year": 2019, "director_id": 2 },
+  { "id": 5, "title": "The Seventh Seal", "year": 1957, "director_id": 3 },
+  { "id": 6, "title": "Wild Strawberries", "year": 1957, "director_id": 3 }
+]

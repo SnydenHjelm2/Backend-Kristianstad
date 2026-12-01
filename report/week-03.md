@@ -5,3 +5,7 @@ on the week page in Canvas, and README.md in this folder tells you how to write 
 pictures go in report/img/. -->
 
 I have worked with SQL and databases before, but it was long ago. I am currently attending a Database course parallell to this one, but we have just gotten started. In that course we use PostgreSQL so I had already installed that program before installing MariaDB. The install itself went fine, but the PATH-variable did not get set, so the mariadb command in my bash was undefined. I consulted the guide in the assignment troubleshoot section but it did not solve my issue. I had to go to windows enviromental variables and add the PATH manually. I had done this previously when I installed PHP last semester. 
+
+I completed the 3-10 exercise relatively quickly. Since I am attending another course that also touches SQL I had some practice in the recent weeks. This exercise basically included everything I've learnt so far in that other course also, so I understood everything.
+
+3-20 served as more repetition for me. As I mentioned in an earlier report I have written web-servers in JS before (using Deno) meaning that I am very familiar with async/await and asyncronous code. I still went through the entire exercise to make sure there was nothing I was missing. But of course repetition is always good too :)
