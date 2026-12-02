@@ -9,3 +9,5 @@ I have worked with SQL and databases before, but it was long ago. I am currently
 I completed the 3-10 exercise relatively quickly. Since I am attending another course that also touches SQL I had some practice in the recent weeks. This exercise basically included everything I've learnt so far in that other course also, so I understood everything.
 
 3-20 served as more repetition for me. As I mentioned in an earlier report I have written web-servers in JS before (using Deno) meaning that I am very familiar with async/await and asyncronous code. I still went through the entire exercise to make sure there was nothing I was missing. But of course repetition is always good too :)
+
+3-30 was also alot I've already gone through in my other course. The other week we had a lecture about SQL injection and why its important to use placeholders. I found this exercise very fun though because its starting to feel like working towards a real application. Requesting data from a DB and then reading it is very fun, but something I have done before (just not with MariaDB) but the logic / thinking is the same.
