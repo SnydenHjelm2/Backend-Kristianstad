@@ -1,0 +1,6 @@
+# Commands for the film database, one per line
+film list
+film show 1
+films show 67
+director list
+film search aw

@@ -11,3 +11,17 @@ I completed the 3-10 exercise relatively quickly. Since I am attending another c
 3-20 served as more repetition for me. As I mentioned in an earlier report I have written web-servers in JS before (using Deno) meaning that I am very familiar with async/await and asyncronous code. I still went through the entire exercise to make sure there was nothing I was missing. But of course repetition is always good too :)
 
 3-30 was also alot I've already gone through in my other course. The other week we had a lecture about SQL injection and why its important to use placeholders. I found this exercise very fun though because its starting to feel like working towards a real application. Requesting data from a DB and then reading it is very fun, but something I have done before (just not with MariaDB) but the logic / thinking is the same.
+
+3-35 was something new for me. I have only worked with DBs / webservers using a web-application (website). I have never written my "own" commands for the terminal. I have worked with classes in JS before but not exactly like this. I did however understand the "flow" of writing the commands fairly quickly. I did however get into an issue when I tried to run:
+```bash
+node --env-file=practice/3-30/.env practice/3-35/cli.js < practice/3-35/commands.txt
+```
+I just got the error: 
+```bash
+stdin is not a tty
+```
+The solution I found was to instead write:
+```bash
+node --env-file=practice/3-30/.env practice/3-35/cli.js --file practice/3-35/commands.txt
+```
+Then my commands were executed and I got the correct exit-code after running echo $?
