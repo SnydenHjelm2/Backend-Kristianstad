@@ -7,6 +7,10 @@ Articles and reading instructions, added week by week. The exercises link to the
 | Article | What it is about |
 |---|---|
 | [Troubleshooting](troubleshooting.md) | Problems that show up in more than one exercise: the tools, the server and the port, imports, Git |
+| [HTTP: requests, methods and answers](http-methods.md) | A request and an answer, the URL, the methods, safe and idempotent, headers, the body, the status code |
+| [A REST API](rest-api.md) | Resources, a collection and its items, the routes by method and URL, the status codes you need, errors as JSON |
+| [curl: HTTP from the terminal](curl.md) | Where curl comes from, and the commands you use most: GET, the status and headers, a JSON body, the methods, a token, cookies, a script of requests |
+| [Bruno: an API client](bruno.md) | Requests in a window, saved as files in the repo: a collection, environments, a token from the login, secrets, tests, curl or Bruno |
 
 ## Week 1
 
