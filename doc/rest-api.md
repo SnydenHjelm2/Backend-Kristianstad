@@ -1,3 +1,4 @@
+<!-- article: rest-api.md -->
 # A REST API: resources, methods and status codes
 
 An API lets a program use another program. A *web API* does it over HTTP: the client sends a request to a URL, and

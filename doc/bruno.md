@@ -1,3 +1,4 @@
+<!-- article: bruno.md -->
 # Bruno: an API client that saves requests as files
 
 [curl](curl.md) sends a request from the terminal. **Bruno** does the same in a window: you fill in the method, the

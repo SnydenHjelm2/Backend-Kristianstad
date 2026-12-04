@@ -1,6 +1,7 @@
 # Articles
 
 Articles and reading instructions, added week by week. The exercises link to them under "Read more".
+The five general articles (HTTP, REST, curl, Bruno, mysql2) are copies of shared masters, named on their first line.
 
 ## For all weeks
 
@@ -31,3 +32,4 @@ Articles and reading instructions, added week by week. The exercises link to the
 |---|---|
 | [Install MariaDB](mariadb-install.md) | The server and the client, installing on Windows, macOS and Linux, starting and stopping the server, logging in as root, MySQL instead |
 | [MariaDB in Docker](mariadb-docker.md) | Instead of installing MariaDB: a container with Docker Compose, `compose.yaml`, a terminal in the container |
+| [Node.js with MariaDB](mysql2.md) | The mysql2 package: the settings in `.env`, a pool, placeholders and SQL injection, rows and results, errors, in Express |

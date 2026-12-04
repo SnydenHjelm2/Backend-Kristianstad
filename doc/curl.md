@@ -1,3 +1,4 @@
+<!-- article: curl.md -->
 # curl: HTTP from the terminal
 
 `curl` sends a request to a URL and prints the answer. It is the quickest way to try a web server or an API: no

@@ -1,3 +1,4 @@
+<!-- article: http-methods.md -->
 # HTTP: requests, methods and answers
 
 Everything a web server does starts with an HTTP request and ends with an answer. This article goes through the

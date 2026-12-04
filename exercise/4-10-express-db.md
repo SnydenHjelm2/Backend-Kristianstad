@@ -313,6 +313,7 @@ Add `GET /api/directors/:id/films` with the films of one director: a new functio
 
 ## Read more
 
+- [Node.js with MariaDB](../doc/mysql2.md), the section "In an Express app".
 - Error handling in Express, with the error handler and `async` routes: https://expressjs.com/en/guide/error-handling.html
 - What changed in Express 5, with "Rejected promises handled from middleware and handlers":
   https://expressjs.com/en/guide/migrating-5.html
