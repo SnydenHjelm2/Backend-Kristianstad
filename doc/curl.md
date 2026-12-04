@@ -28,13 +28,22 @@ curl --version
 
 ## The most common commands
 
-The examples ask a server on `localhost:3000`. Change the URL to your own.
+The examples ask a server on your own computer, `localhost`, at the port in the variable `PORT`. Set it once in the
+terminal, to the port your server listens on:
+
+```bash
+export PORT=3000
+```
+
+The shell puts in the value wherever `$PORT` is written, so `localhost:$PORT` becomes `localhost:$PORT`. Another port
+is then one change, not one in each command. The variable lives until you close the terminal;
+`export` makes it reach a script too.
 
 ### GET: fetch something
 
 ```bash
-curl localhost:3000/api/films
-curl -s localhost:3000/api/films
+curl localhost:$PORT/api/films
+curl -s localhost:$PORT/api/films
 ```
 
 `-s` (silent) hides the progress meter, which otherwise shows up when the answer is piped on. curl adds no newline
@@ -43,19 +52,20 @@ after the answer, so the prompt may end up on the same line.
 ### A query string
 
 ```bash
-curl -s 'localhost:3000/api/films?min_rating=8&search=the'
-curl -s --get --data-urlencode 'search=Lady Bird' localhost:3000/api/films
+curl -s "localhost:$PORT/api/films?min_rating=8&search=the"
+curl -s --get --data-urlencode 'search=Lady Bird' localhost:$PORT/api/films
 ```
 
-Put the URL in quotes when it has a `?` or a `&`: the shell treats them as its own otherwise. `--get` with
+Put the URL in double quotes when it has a `?` or a `&`: the shell treats them as its own otherwise. Double, not
+single, quotes, so that `$PORT` is still replaced. `--get` with
 `--data-urlencode` builds the query string for you, and encodes spaces and other characters.
 
 ### See the status and the headers
 
 ```bash
-curl -s -i localhost:3000/api/films/1      # the status line and the headers, then the body
-curl -s -I localhost:3000/                 # only the headers (a HEAD request)
-curl -s -o /dev/null -w '%{http_code}\n' localhost:3000/api/films/42   # only the status code
+curl -s -i localhost:$PORT/api/films/1      # the status line and the headers, then the body
+curl -s -I localhost:$PORT/                 # only the headers (a HEAD request)
+curl -s -o /dev/null -w '%{http_code}\n' localhost:$PORT/api/films/42   # only the status code
 ```
 
 `-i` is the one to use most: a `404` or a `500` is easy to miss in the body alone.
@@ -64,7 +74,7 @@ curl -s -o /dev/null -w '%{http_code}\n' localhost:3000/api/films/42   # only th
 
 ```bash
 curl -s -X POST -H 'Content-Type: application/json' \
-  -d '{"title":"Lady Bird","year":2017}' localhost:3000/api/films
+  -d '{"title":"Lady Bird","year":2017}' localhost:$PORT/api/films
 ```
 
 - `-X` sets the method. `-d` alone makes it a `POST` too, but writing `-X POST` says what you mean.
@@ -76,22 +86,22 @@ curl -s -X POST -H 'Content-Type: application/json' \
 A body from a file:
 
 ```bash
-curl -s -X POST -H 'Content-Type: application/json' -d @film.json localhost:3000/api/films
+curl -s -X POST -H 'Content-Type: application/json' -d @film.json localhost:$PORT/api/films
 ```
 
 ### PUT, PATCH and DELETE
 
 ```bash
 curl -s -X PUT -H 'Content-Type: application/json' \
-  -d '{"title":"Spirited Away","year":2001,"rating":8.6}' localhost:3000/api/films/1
-curl -s -X PATCH -H 'Content-Type: application/json' -d '{"rating":8.7}' localhost:3000/api/films/1
-curl -s -X DELETE localhost:3000/api/films/7
+  -d '{"title":"Spirited Away","year":2001,"rating":8.6}' localhost:$PORT/api/films/1
+curl -s -X PATCH -H 'Content-Type: application/json' -d '{"rating":8.7}' localhost:$PORT/api/films/1
+curl -s -X DELETE localhost:$PORT/api/films/7
 ```
 
 ### A form, as a browser sends it
 
 ```bash
-curl -s -d 'username=anna&password=secret' localhost:3000/login
+curl -s -d 'username=anna&password=secret' localhost:$PORT/login
 ```
 
 Without `-H`, `-d` sends `Content-Type: application/x-www-form-urlencoded`, the same as an HTML form.
@@ -100,7 +110,7 @@ Without `-H`, `-d` sends `Content-Type: application/x-www-form-urlencoded`, the 
 ### A token in a header
 
 ```bash
-curl -s -H "Authorization: Bearer $TOKEN" localhost:3000/api/me
+curl -s -H "Authorization: Bearer $TOKEN" localhost:$PORT/api/me
 ```
 
 Double quotes here, so the shell puts in the value of `$TOKEN`. Keep the token in a variable rather than pasting it
@@ -109,14 +119,14 @@ into each command.
 ### Cookies
 
 ```bash
-curl -s -c cookies.txt -d 'username=anna&password=secret' localhost:3000/login   # save the cookies
-curl -s -b cookies.txt localhost:3000/profile                                    # send them
+curl -s -c cookies.txt -d 'username=anna&password=secret' localhost:$PORT/login   # save the cookies
+curl -s -b cookies.txt localhost:$PORT/profile                                    # send them
 ```
 
 ### Follow a redirect
 
 ```bash
-curl -s -L localhost:3000/old-page
+curl -s -L localhost:$PORT/old-page
 ```
 
 Without `-L`, curl shows the `302` and stops; a browser would go on to the new address.
@@ -124,7 +134,7 @@ Without `-L`, curl shows the `302` and stops; a browser would go on to the new a
 ### See everything: -v
 
 ```bash
-curl -v localhost:3000/api/films/1
+curl -v localhost:$PORT/api/films/1
 ```
 
 `-v` (verbose) shows the whole conversation: the lines starting with `>` are what curl sent, with `<` what came back.
@@ -133,7 +143,7 @@ Use it when you wonder what was actually sent.
 ### Pretty JSON
 
 ```bash
-curl -s localhost:3000/api/films | jq
+curl -s localhost:$PORT/api/films | jq
 ```
 
 `jq` formats and colours JSON, and can pick out parts of it: `jq '.[0].title'`. It is a program of its own; install it
@@ -147,7 +157,7 @@ one go, and it is easy to read for someone else:
 ```bash
 #!/usr/bin/env bash
 # Try the film API: one request per route. Start the server first.
-url=localhost:3000/api
+url=localhost:${PORT:-3000}/api
 
 echo '--- GET /films'
 curl -s "$url/films"; echo
@@ -159,7 +169,8 @@ echo '--- POST /films'
 curl -s -X POST -H 'Content-Type: application/json' -d '{"title":"Lady Bird","year":2017}' "$url/films"; echo
 ```
 
-Run it with `bash curl.sh`. The `echo` after each request ends the line.
+Run it with `bash curl.sh`. `${PORT:-3000}` is the value of `PORT`, or 3000 when it is not set. The `echo` after
+each request ends the line.
 
 ## Short reference
 
