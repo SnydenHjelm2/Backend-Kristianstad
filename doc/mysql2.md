@@ -1,23 +1,14 @@
 <!-- article: mysql2.md -->
 # Node.js with MariaDB: the mysql2 package
 
-A back-end keeps its data in a database, and the code that answers requests has to read and write it. This article
-shows how a Node.js program talks to MariaDB, or MySQL, with the package **mysql2**: the settings, a pool of
-connections, a query with values, what comes back from a `SELECT` and from an `INSERT`, the errors, and how it fits in
-an Express app.
+A back-end keeps its data in a database, and the code that answers requests reads and writes it. In Node.js, a
+common package for MariaDB and MySQL is **mysql2**. This article is an introduction and a reference: what mysql2 is,
+how you install it, and the handful of ideas you work with every day: a pool, a query with placeholders, what comes
+back, the types, and the errors.
 
-The examples use a database `film` on `localhost`, with a table `film` of six films, and the user `student` with the
-password `student`. Use your own database, or the one of your course. The table, and an `INSERT` of six films such as
-`('Spirited Away', 2001, 8.6)`:
-
-```sql
-CREATE TABLE film (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  title VARCHAR(100) NOT NULL UNIQUE,
-  year INT NOT NULL,
-  rating DECIMAL(3, 1)
-);
-```
+The examples query a table `film` (`id`, `title`, `year`, `rating`, with a unique `title`) in a database on
+`localhost`. Use your own table,
+or the one of your course: only the SQL changes.
 
 ## Background: MySQL, MariaDB and mysql2
 
@@ -27,47 +18,19 @@ database of the early web. Sun bought MySQL AB in 2008, and Oracle bought Sun in
 Widenius started a free copy of MySQL, a *fork*, and named it after his younger daughter: **MariaDB**.
 
 The two still speak the same protocol and mostly the same SQL, so one Node.js package works with both. **mysql2**,
-by Andrey Sidorov, is a common choice: fast, with promises (`async`/`await`), and with mostly the same API as the older
-package `mysql`. Everything in this article works the same against MySQL.
+by Andrey Sidorov, is fast, has promises (`async`/`await`), and has mostly the same API as the older package `mysql`.
+Everything here works the same against MySQL.
 
-## Install
-
-In a project of your own, with `"type": "module"` in `package.json` so that `import` and a top-level `await` work:
+## Install and connect
 
 ```bash
-npm init -y
-npm pkg set type=module
 npm install mysql2
 ```
 
-## The settings in .env
-
-The address of the database, the user and the password are settings, not code: they differ between your computer,
-a test server and production, and a password must never be committed. Keep them in a file `.env`:
-
-```text
-DB_HOST=localhost
-DB_PORT=3306
-DB_USER=student
-DB_PASSWORD=student
-DB_NAME=film
-```
-
-Add `.env` to `.gitignore`, and commit a `.env.example` with the same names and no real password. Node.js reads the
-file when you start it with `--env-file`, and the values are in `process.env`:
-
-```bash
-node --env-file=.env list.js
-```
-
-3306 is the port of MariaDB and MySQL when nothing else is said.
-
-## A pool of connections
-
-Create the connection in a module of its own, `src/database.js`, that the rest of the code imports:
+Import it from `mysql2/promise`, so each query gives a promise you can `await`; plain `mysql2` uses callbacks. Then
+create a **pool**:
 
 ```js
-// One pool of connections to the database, shared by the whole app. The settings come from .env.
 import mysql from 'mysql2/promise'
 
 const pool = mysql.createPool({
@@ -78,188 +41,128 @@ const pool = mysql.createPool({
   database: process.env.DB_NAME,
   decimalNumbers: true
 })
-
-export default pool
 ```
 
-- Import from `mysql2/promise`, so that each query gives a promise you can `await`. Plain `mysql2` uses callbacks.
-- A **pool** keeps a few open connections and lends one to each query. A web server answers many requests at once,
-  and opening a new connection for each is slow; one single connection would make them wait in line. The pool opens
-  connections when they are first needed, at most 10 unless you set `connectionLimit`.
-- `decimalNumbers: true` is explained under "Numbers that come back as text" below.
+- **A pool or a connection.** `mysql.createConnection()` gives one connection, fine for a small script. A pool keeps
+  a few open connections and lends one to each query, so a server can answer many requests at once without opening
+  a new connection each time. It opens them when first needed, at most 10 unless you set `connectionLimit`.
+- **One pool per app.** Create it in one module and export it; the rest of the code imports it.
+- **The settings are not code.** Host, user and password differ between your computer and a server, and a password
+  must never be committed. Keep them in a `.env` file that git ignores, with the names the code reads
+  (`DB_HOST=localhost`, `DB_USER=...`), and start Node.js with `node --env-file=.env app.js`. 3306 is the port of
+  MariaDB and MySQL when nothing else is said.
+- **The pool connects when it is used.** A wrong password or port shows up on the first query, not when the pool is
+  created.
+- **A script ends the pool** with `await pool.end()`, or Node.js keeps waiting for more queries. A server keeps it.
 
-`mysql.createConnection()` gives one connection instead. It is fine for a small script; in a server, use the pool.
-
-## A first query
-
-A script `list.js`, next to `src/`:
+## A query, and what comes back
 
 ```js
-import pool from './src/database.js'
-
-const [rows] = await pool.query('SELECT * FROM film ORDER BY id')
-console.log(rows)
-await pool.end()
+const [rows] = await pool.query('SELECT * FROM film WHERE year > ? ORDER BY year', [2000])
 ```
 
-`query()` gives an array of two: the rows, and a description of the columns. You almost always want only the rows,
-so the `[rows]` takes the first and leaves the other. Each row is an object, with the columns as keys:
+`query()` gives an array of two: the result, and a description of the columns. The `[rows]` keeps the first. What
+the result is depends on the SQL.
+
+**A `SELECT` gives rows:** an array of objects, one per row, with the columns as keys. No match gives an empty array;
+a query for one id gives at most one row, so `rows[0]` is the row or `undefined`.
 
 ```text
 [
   { id: 1, title: 'Spirited Away', year: 2001, rating: 8.6 },
-  { id: 2, title: 'The Godfather', year: 1972, rating: 9.2 },
-  ...
+  { id: 6, title: 'The Lunchbox', year: 2013, rating: 7.8 },
+  { id: 5, title: 'Arrival', year: 2016, rating: 7.9 },
+  { id: 4, title: 'Parasite', year: 2019, rating: 8.5 }
 ]
 ```
 
-The last line ends the pool: without it Node.js keeps waiting for more queries. A server never ends it.
+**An `INSERT`, `UPDATE` or `DELETE` gives a result object** instead of rows. This one is from an `UPDATE` that set a
+rating to the value it already had:
 
-## Values with placeholders
-
-A query almost always has a value from the user in it: an id from the URL, a word to search for. Put a `?` where the
-value goes, and the values in an array, in the same order:
-
-```js
-const [rows] = await pool.query('SELECT * FROM film WHERE id = ?', [id])
+```text
+ResultSetHeader {
+  fieldCount: 0,
+  affectedRows: 1,
+  insertId: 0,
+  info: 'Rows matched: 1  Changed: 0  Warnings: 0',
+  serverStatus: 2,
+  warningStatus: 0,
+  changedRows: 0
+}
 ```
 
+| Field | Says |
+|---|---|
+| `insertId` | the id the database gave a new row with `AUTO_INCREMENT` |
+| `affectedRows` | how many rows the query found to change or delete: `0` means there was no such row |
+| `changedRows` | for an `UPDATE`, how many rows really got a new value |
+
+`affectedRows` is how an `UPDATE` or a `DELETE` by id knows that there was nothing there, which an API answers
+with 404.
+
+## Placeholders, and SQL injection
+
+A value from the user goes in as a `?`, with the values in an array in the same order:
+
 ```js
-const [rows] = await pool.query(
-  'SELECT * FROM film WHERE title LIKE ? AND rating >= ? ORDER BY rating DESC',
-  [`%${search}%`, minRating]
-)
+await pool.query('UPDATE film SET rating = ? WHERE id = ?', [rating, id])
 ```
 
-mysql2 escapes each value before it goes into the SQL. Never build the SQL with the value pasted into the string:
+mysql2 escapes each value, so it can only ever be a value. Never paste the value into the SQL string:
 
 ```js
 // Never: the value becomes part of the SQL
-const [rows] = await pool.query(`SELECT * FROM film WHERE title = '${title}'`)
+await pool.query(`SELECT * FROM film WHERE title = '${title}'`)
 ```
 
-With `title` set to `' OR 1=1 -- `, that query gives every film: the value has changed what the SQL does. That is
-**SQL injection**, one of the most common holes in a web application. With a `?` the same value is only text, and
-the query looks for a film with that odd title:
+With `title` set to `' OR 1=1 -- `, that query gives every film: the input has changed what the SQL does. That is
+**SQL injection**, one of the most common holes in web applications. With a placeholder, the SQL that is sent is:
 
 ```text
 SELECT * FROM film WHERE title = '\' OR 1=1 -- '
 ```
 
-A `?` takes a value, not a name: a column or a table name cannot be a placeholder. When the name has to vary, as in
-a sort order chosen by the user, pick it from a list of names in your code.
+A `?` takes a value, not a name. When a column or a sort order has to vary, pick the name from a list in your code,
+never from the request.
 
-## One row, or none
+`pool.execute()` takes the same arguments as `query()`, but sends the SQL and the values apart, as a *prepared
+statement* that the server puts together. Both are safe; `query()` is the simpler. Pick one and use it throughout.
 
-`WHERE id = ?` gives an array of at most one row. `rows[0]` is the row, or `undefined` when there was none: that is
-how a route knows to answer 404.
+## Types: numbers that come back as text
 
-## INSERT, UPDATE and DELETE
-
-A query that writes gives no rows. The first element is a result object instead:
-
-```js
-const [result] = await pool.query(
-  'INSERT INTO film (title, year, rating) VALUES (?, ?, ?)',
-  ['Persona', 1966, 8.1]
-)
-console.log(result.insertId)   // 7
-```
-
-| Field | Says |
-|---|---|
-| `insertId` | the id the database gave the new row, with `AUTO_INCREMENT` |
-| `affectedRows` | how many rows the query found to change or delete: `0` means there was no such row |
-| `changedRows` | for an `UPDATE`, how many rows really got a new value |
-
-`affectedRows` is how a `PUT` or a `DELETE` knows to answer 404:
-
-```js
-const [result] = await pool.query('DELETE FROM film WHERE id = ?', [id])
-if (result.affectedRows === 0) {
-  // there was no film with that id
-}
-```
-
-## Numbers that come back as text
-
-Without `decimalNumbers: true`, a `DECIMAL` column comes back as a string:
-
-```text
-[ { id: 1, title: 'Spirited Away', year: 2001, rating: '8.6' } ]
-```
-
-mysql2 does it on purpose: a `DECIMAL` can hold more digits than a JavaScript number, and a string loses none.
-The same goes for `AVG()` and `SUM()`, which give `'8.45000'`. For ratings and prices of normal size a number is what
-you want, so set `decimalNumbers: true` on the pool. `INT` columns and `COUNT(*)` are numbers either way.
-
-## query() or execute()
-
-`pool.execute()` takes the same arguments and gives the same rows, but sends the SQL and the values apart, as a
-*prepared statement*. Both are safe against injection; `query()` is the simpler one. Pick one and use it throughout.
+`INT` columns come back as numbers, `VARCHAR` as strings and `DATETIME` as `Date` objects. `DECIMAL` is the
+exception: without `decimalNumbers: true` it comes back as a string, `rating: '8.6'`, and `AVG()` gives `'8.45000'`.
+mysql2 does it on purpose, since a `DECIMAL` can hold more digits than a JavaScript number. For ratings and prices of
+normal size, set `decimalNumbers: true` on the pool.
 
 ## Errors
 
-A query that fails throws, and `await` turns it into an exception you can catch. The error has a `code` to test:
+A query that fails throws, and `await` turns it into an exception. The error has a `code`, a number `errno`, and the
+server's `message`:
 
 | `code` | Means |
 |---|---|
 | `ECONNREFUSED` | no database answers at that host and port: it is not started, or the port is wrong |
 | `ER_ACCESS_DENIED_ERROR` | wrong user or password |
 | `ER_BAD_DB_ERROR`, `ER_DBACCESS_DENIED_ERROR` | no database with that name, or the user has no access to it |
-| `ER_NO_SUCH_TABLE` | no table with that name: the SQL to create it was not run |
+| `ER_NO_SUCH_TABLE` | no table with that name |
 | `ER_PARSE_ERROR` | the SQL has a syntax error |
 | `ER_DUP_ENTRY` | a value that must be unique is already there |
 
 ```text
-ER_DUP_ENTRY | Duplicate entry 'Arrival' for key 'title'
+ER_DUP_ENTRY 1062 Duplicate entry 'Arrival' for key 'title'
 ```
 
-The first two show up on the first query, not when the pool is created: a pool connects only when it is used.
+Most of these are bugs: a server answers them with 500, logs the error, and never sends its text to the client.
+`ER_DUP_ENTRY` is often the client's fault, and worth an answer of its own, such as 409.
 
-Most of these are bugs, and the right answer to the client is 500, with the error logged on the server and never
-sent to the client. `ER_DUP_ENTRY` is often the client's fault, and worth its own answer.
+## In a web server
 
-## In an Express app
-
-Keep the SQL in one module, `src/film.js`, with a function per query, and let the routes call it:
-
-```js
-import pool from './database.js'
-
-export async function getFilm (id) {
-  const [rows] = await pool.query('SELECT * FROM film WHERE id = ?', [id])
-  return rows[0]
-}
-```
-
-```js
-app.get('/api/films/:id', async (req, res) => {
-  const film = await getFilm(Number(req.params.id))
-  if (!film) {
-    return res.status(404).json({ error: `Film ${req.params.id} not found` })
-  }
-  res.json(film)
-})
-
-app.post('/api/films', async (req, res) => {
-  try {
-    const id = await addFilm(req.body)
-    res.location(`/api/films/${id}`)
-    res.status(201).json(await getFilm(id))
-  } catch (error) {
-    if (error.code === 'ER_DUP_ENTRY') {
-      return res.status(409).json({ error: `There is already a film called ${req.body.title}` })
-    }
-    throw error
-  }
-})
-```
-
-- The routes are `async`, and in Express 5 a query that throws goes on to the error handler by itself, which answers
-  500.
-- The `POST` catches only the error it has an answer for, and throws the rest on.
-- The new film is read back with `getFilm()`, so the answer has its id and every column.
+- Keep the SQL in one module, with a function per query (`getFilm(id)`, `addFilm(film)`), and let the routes call
+  those. The routes then deal with HTTP, the module with the database.
+- A route that queries is `async`. In Express 5 an error thrown in an `async` route goes on to the error handler by
+  itself; in Express 4 it must be caught and passed to `next()`.
+- Catch only the errors you have a better answer for, such as `ER_DUP_ENTRY`, and let the rest through.
 
 ## Short reference
 
@@ -270,7 +173,8 @@ app.post('/api/films', async (req, res) => {
 | `const [rows] = await pool.query(sql, values)` | a `SELECT`: an array of objects |
 | `const [result] = await pool.query(sql, values)` | a write: `insertId`, `affectedRows` |
 | `?` in the SQL, values in an array | placeholders, safe against injection |
-| `pool.execute(sql, values)` | the same as a prepared statement |
+| `pool.execute(sql, values)` | the same, as a prepared statement |
+| `pool.format(sql, values)` | the SQL that would be sent, for debugging |
 | `decimalNumbers: true` | `DECIMAL` as numbers, not strings |
 | `error.code` | what went wrong: `ER_DUP_ENTRY`, `ECONNREFUSED` |
 | `await pool.end()` | close the pool, so a script ends |
