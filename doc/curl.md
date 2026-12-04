@@ -35,9 +35,9 @@ terminal, to the port your server listens on:
 export PORT=3000
 ```
 
-The shell puts in the value wherever `$PORT` is written, so `localhost:$PORT` becomes `localhost:$PORT`. Another port
-is then one change, not one in each command. The variable lives until you close the terminal;
-`export` makes it reach a script too.
+The shell puts in the value wherever `$PORT` is written, so `localhost:$PORT` becomes `localhost:3000`. Another port
+is then one change, not one in each command. The variable lives until you close the terminal, and `export` makes it
+reach a script too.
 
 ### GET: fetch something
 
