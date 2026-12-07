@@ -15,6 +15,13 @@ export async function getFilms() {
         return rows;
 }
 
+export async function getFilmsByDirector(dir) {
+    const [rows] = await pool.query(`
+        SELECT * FROM film WHERE director_id = ? 
+        `, [dir]);
+        return rows;
+}
+
 
 /**
  * The film with the id, or undefined if there is none.
