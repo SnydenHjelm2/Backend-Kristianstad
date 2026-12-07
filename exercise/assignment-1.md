@@ -52,8 +52,8 @@ Then `npm run a1` starts the server, on `PORT` from `.env`, and `npm run a1:cli`
 
 ## The database
 
-We run your solution with MariaDB (the LTS version, as in the exercises). MySQL works too, but `create.sql` must
-load in MariaDB: write it by hand, without a `COLLATE` from MySQL 8.
+Use MariaDB or MySQL, the one you used in the exercises. Write in `README.md` which one, and its version: we run
+your solution with the same.
 
 Create the database `a1` yourself, as the user `student`; `db/create.sql` does not create it. Then load the file into
 it. It drops the tables first (`DROP TABLE IF EXISTS`), so it can be loaded again to reset the data. It has two
@@ -109,7 +109,8 @@ product. Make the products up yourself.
 - [ ] The code uses MariaDB (or MySQL) with `mysql2/promise`, `async`/`await`, ES modules and Express 5.
 - [ ] The database settings come from `.env`, with the names above; `.env.example` shows them, without your password.
 - [ ] `package.json` in the root of your repo has the scripts `a1` and `a1:cli` as above.
-- [ ] `README.md` says how to create the database and run your solution.
+- [ ] `README.md` says which database you use (MariaDB or MySQL, and its version), how to create it, and how to run your
+  solution.
 - [ ] `npm run check` passes for your whole repo (ESLint, Prettier and the tests).
 - [ ] `report.md` covers the points under [Report](#report).
 
@@ -138,7 +139,7 @@ All of G, and:
 `exercise/check/a1.bash` checks a part of the requirements: that the files are where they should be, that the terminal
 program runs `commands.txt`, that the routes answer as they should, for G and for VG, and that `npm run check` passes.
 
-Start MariaDB, load `db/create.sql`, and run the script from the root of your repo:
+Start your database, load `db/create.sql`, and run the script from the root of your repo:
 
 ```bash
 bash exercise/check/a1.bash

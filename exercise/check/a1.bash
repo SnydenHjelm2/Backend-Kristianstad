@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Check your Assignment 1 before you hand it in. Run it from the root of your repo, with MariaDB running and
+# Check your Assignment 1 before you hand it in. Run it from the root of your repo, with MariaDB or MySQL running and
 # db/create.sql loaded:
 #
 #   bash exercise/check/a1.bash
