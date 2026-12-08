@@ -16,7 +16,9 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "npm run lint && npm run format:check && npm test"
+    "check": "npm run lint && npm run format:check && npm test",
+    "a1": "node --env-file=assignment/a1/.env assignment/a1/app.js",
+    "a1:cli": "node --env-file=assignment/a1/.env assignment/a1/cli.js"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
