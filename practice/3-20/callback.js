@@ -1,4 +1,4 @@
-import js from '@eslint/js'
+//import js from '@eslint/js'
 import { readFile } from 'node:fs'
 
 const path = new URL('films.json', import.meta.url)

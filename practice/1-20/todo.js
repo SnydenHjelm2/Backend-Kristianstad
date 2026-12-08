@@ -11,16 +11,16 @@ export function getTasks() {
   return [...toDoList]
 }
 
-function displayTasks() {
-  if (toDoList.length === 0) {
-    console.log('Your to-do list is empty.')
-  } else {
-    console.log('Your to-do list:')
-    toDoList.forEach((element, index) => {
-      console.log(`${index + 1}.  ${element}`)
-    })
-  }
-}
+// function displayTasks() {
+//   if (toDoList.length === 0) {
+//     console.log('Your to-do list is empty.')
+//   } else {
+//     console.log('Your to-do list:')
+//     toDoList.forEach((element, index) => {
+//       console.log(`${index + 1}.  ${element}`)
+//     })
+//   }
+// }
 
 export function deleteTask(number) {
   if (number < 1 || number > toDoList.length) throw new Error('Invalid number')

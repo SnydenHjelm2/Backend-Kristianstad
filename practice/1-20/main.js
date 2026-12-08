@@ -1,7 +1,6 @@
 import { addTask } from './todo.js'
 import { getTasks } from './todo.js'
 import { deleteTask } from './todo.js'
-import { clearTasks } from './todo.js'
 import { getTasksAsJson } from './todo.js'
 
 function printTasks() {
