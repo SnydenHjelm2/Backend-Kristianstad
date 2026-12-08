@@ -12,7 +12,7 @@ test('getFilm gives the film with the id', async () => {
   assert.equal(film.title, 'Spirited Away')
 })
 
-test("find film that does not exist", async () => {
-    const film = await getFilm(42);
-    assert.equal(film, undefined);
+test('find film that does not exist', async () => {
+  const film = await getFilm(42)
+  assert.equal(film, undefined)
 })

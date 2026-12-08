@@ -20,19 +20,19 @@ test('addTask throws on an empty task', () => {
 })
 
 test('deleteTask removes by number, starting at 1', () => {
-    addTask('Wash clothes');
-    addTask('Do the dishes');
-    assert.equal(deleteTask(1)[0], "Wash clothes");
-    assert.equal(getTasks()[0], "Do the dishes");
+  addTask('Wash clothes')
+  addTask('Do the dishes')
+  assert.equal(deleteTask(1)[0], 'Wash clothes')
+  assert.equal(getTasks()[0], 'Do the dishes')
 })
 
 test('deleteTask throws on a number outside the list', () => {
-    addTask('Wash clothes');
-    addTask('Do the dishes');
-    assert.throws(() => deleteTask(67), "Error: Invalid number");
+  addTask('Wash clothes')
+  addTask('Do the dishes')
+  assert.throws(() => deleteTask(67), 'Error: Invalid number')
 })
 
 test('getTasksAsJson returns the list as JSON, numbered from 1', () => {
-    addTask('Wash clothes');
-    assert.deepEqual(JSON.parse(getTasksAsJson()), [{number: 1, task: "Wash clothes"}]);
+  addTask('Wash clothes')
+  assert.deepEqual(JSON.parse(getTasksAsJson()), [{ number: 1, task: 'Wash clothes' }])
 })
