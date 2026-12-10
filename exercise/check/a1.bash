@@ -21,7 +21,14 @@ fail() {
   printf '  FAIL  %s\n' "$1"
   failed=$((failed + 1))
 }
-failing() { printf '%s\n' "$1" | grep '✖' | grep -v 'failing tests' | sed -e 's/^ *//' -e 's/ ([0-9.]*ms)$//' | sort -u; }
+# The failing tests, each with the first line of its error message
+failing() {
+  printf '%s\n' "$1" | awk '
+    /failing tests:/ { list = 1; next }
+    list && /^✖ / { sub(/ \([0-9.]+ms\)$/, ""); print; want = 1; next }
+    list && want && /Error/ { sub(/^ *[A-Za-z]*Error( \[[A-Z_]+\])?: */, "    "); print; want = 0 }
+  '
+}
 show() { printf '%s\n' "$1" | tail -n "${2:-8}" | sed 's/^/        /'; }
 
 stop_server() {
@@ -96,7 +103,7 @@ else
       ok "all checks pass"
     else
       fail "some checks fail:"
-      show "$(failing "$out")" 20
+      show "$(failing "$out")" 30
     fi
     echo "== The API, for VG (only needed for VG)"
     vg_ran=yes
@@ -105,7 +112,7 @@ else
     else
       printf '  FAIL  %s\n' "some checks fail:"
       vg_failed=1
-      show "$(failing "$out")" 20
+      show "$(failing "$out")" 30
     fi
   fi
   stop_server
