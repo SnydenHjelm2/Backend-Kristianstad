@@ -1,0 +1,5 @@
+# Commands for products and suppliers
+product list
+product show 1
+product add "White T-Shirt" "A White T-shirt" 100 50 1
+supplier list

@@ -1,0 +1,9 @@
+# Bulding the API
+I did'nt struggle while building the API too much. Since I've built webservers before, I am very comfortable with the thinking / logic behind creating an API. I had to look through some of the previous exercises to refresh on the express / node syntax, but it went pretty smooth. I did not copy / paste any code from the exercises because the best way for me to learn is to write the code myself. After completing each endpoint I tested it with a curl request. I made sure everything worked as I intended before moving on to making the commands. For now I only made the G requirements. If I feel like I have time, I will probaly implement the VG requirements later.
+
+I decided to have the methods in "namespaces" because I think that it looks better and it is how I am used to code. This is of course mostly just a preference, but all of my methods lie under the constant "product" or "supplier" which I then export. 
+
+# Building commands
+Building the commands was harder for me, since I had never done this before, the only time being in the 3-35 exercise. Neadless to say I was way less confident on this part. Therefore I had to look at the 3-35 way more, to refresh and understand what I was supposed to do. Even though I was pretty inexperienced with this, I think it went well overall. I did encounter a couple of problems, but the most severe one was that I forgot an "await" before a method-call and therefore did'nt get the expected result.
+
+I guess what I'd do diffrently for next time is to read up more about the commands and maybe write a couple of programs of my own, with commands, to practice.
