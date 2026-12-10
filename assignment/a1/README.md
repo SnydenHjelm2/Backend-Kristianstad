@@ -3,6 +3,7 @@ Make sure you fill out the DB credentials in the .env file before
 
 # Fill DB
 Fills the DB with sample data / resets the DB to the sample data
+I run MariaDB 13.1.2
 ```bash
 set -a && source assignment/a1/.env && set +a && mariadb -u "$DB_USER" -p"$DB_PASSWORD" "$DB_DATABASE" < assignment/a1/db/create.sql
 ```
