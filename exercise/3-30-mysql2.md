@@ -426,6 +426,7 @@ Run `npm install mysql2` in the root of your repo, where `package.json` is.
 
 ## Read more
 
+- [Node.js with MariaDB](../doc/mysql2.md), the article on mysql2: a pool, placeholders, rows and results, errors.
 - `mysql2`, the documentation, with the promise API and `createPool()`: https://sidorares.github.io/node-mysql2/docs
 - The flag `--env-file` in Node.js: https://nodejs.org/api/cli.html#--env-filefile
 - SQL injection, from OWASP: https://owasp.org/www-community/attacks/SQL_Injection
