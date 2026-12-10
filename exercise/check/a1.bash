@@ -21,12 +21,15 @@ fail() {
   printf '  FAIL  %s\n' "$1"
   failed=$((failed + 1))
 }
-# The failing tests, each with the first line of its error message
+# The failing tests, each with its error message (and the values, when the message only says that they differ)
 failing() {
   printf '%s\n' "$1" | awk '
     /failing tests:/ { list = 1; next }
-    list && /^✖ / { sub(/ \([0-9.]+ms\)$/, ""); print; want = 1; next }
-    list && want && /Error/ { sub(/^ *[A-Za-z]*Error( \[[A-Z_]+\])?: */, "    "); print; want = 0 }
+    list && /^✖ / { sub(/ \([0-9.]+ms\)$/, ""); print; want = 1; more = 0; next }
+    list && more && NF { sub(/^ */, "    "); print; more = 0; next }
+    list && want && /Error/ {
+      sub(/^ *[A-Za-z]*Error( \[[A-Za-z_]+\])?: */, "    "); print; want = 0; more = /:$/
+    }
   '
 }
 show() { printf '%s\n' "$1" | tail -n "${2:-8}" | sed 's/^/        /'; }
