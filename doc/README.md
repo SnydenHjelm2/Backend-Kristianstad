@@ -8,6 +8,7 @@ The five general articles (HTTP, REST, curl, Bruno, mysql2) are copies of shared
 | Article | What it is about |
 |---|---|
 | [Troubleshooting](troubleshooting.md) | Problems that show up in more than one exercise: the tools, the server and the port, imports, Git |
+| [A video of your solution](video.md) | The requirements on the video of an assignment, and how you record and share it |
 | [HTTP: requests, methods and answers](http-methods.md) | A request and an answer, the URL, the methods, safe and idempotent, headers, the body, the status code |
 | [A REST API](rest-api.md) | Resources, a collection and its items, the routes by method and URL, the status codes you need, errors as JSON |
 | [curl: HTTP from the terminal](curl.md) | Where curl comes from, and the commands you use most: GET, the status and headers, a JSON body, the methods, a token, cookies, a script of requests |

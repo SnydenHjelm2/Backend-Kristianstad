@@ -14,6 +14,16 @@ async function get(path) {
   return { status: res.status, body }
 }
 
+// One row is the object itself, not wrapped in another: { "supplier": { "id": 1, ... } } is wrong
+function assertNotWrapped(body, what) {
+  const keys = typeof body === 'object' && body !== null ? Object.keys(body) : []
+  const wrapped = keys.length === 1 && typeof body[keys[0]] === 'object'
+  assert.ok(
+    !wrapped,
+    `the body is the ${what} itself, not wrapped in an object: drop the key "${keys[0]}"`
+  )
+}
+
 function assertProduct(product) {
   for (const key of ['id', 'name', 'description', 'price', 'quantity', 'supplier_id']) {
     assert.ok(key in product, `a product has the key ${key}`)
@@ -39,6 +49,7 @@ test('the products come from both suppliers 1 and 2', async () => {
 test('GET /api/products/1 gives product 1', async () => {
   const { status, body } = await get('/api/products/1')
   assert.equal(status, 200)
+  assertNotWrapped(body, 'product')
   assertProduct(body)
   assert.equal(body.id, 1)
 })
@@ -47,6 +58,7 @@ test('GET /api/products/1/supplier gives the supplier of product 1', async () =>
   const product = (await get('/api/products/1')).body
   const { status, body } = await get('/api/products/1/supplier')
   assert.equal(status, 200)
+  assertNotWrapped(body, 'supplier')
   for (const key of ['id', 'name', 'email']) {
     assert.ok(key in body, `the supplier has the key ${key}`)
   }

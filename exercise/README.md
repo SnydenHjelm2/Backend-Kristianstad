@@ -35,8 +35,16 @@ Named after the week and in the order to do them: `1-10`, `1-20` ... is week 1. 
 - [4-40 The film project: one directory, as in Assignment 1](4-40-film-project.md), *optional*
 - [4-50 Tests for the film project: the model, a route, and a test first](4-50-film-tests.md), *optional*
 
+## Week 5
+
+- [5-10 HTTP methods with curl: GET, POST, PUT and DELETE](5-10-http-methods.md)
+- [5-20 Create, update and delete films: a REST API](5-20-film-crud.md)
+- [5-30 Validate the input: 400 instead of 500](5-30-validate.md)
+- [5-40 PATCH: change only some fields](5-40-patch.md), *optional*, for VG
+
 ## Assignments
 
 Module 2 of the examination. Deadlines and hand-in are in Canvas.
 
 - [Assignment 1: products and suppliers, in the terminal and as a JSON API](assignment-1.md)
+- [Assignment 2: a spy agency, a REST API with login](assignment-2.md)

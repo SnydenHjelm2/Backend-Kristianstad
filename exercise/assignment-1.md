@@ -99,10 +99,15 @@ product. Make the products up yourself.
   | `GET /api/suppliers` | all suppliers, as an array |
 
   A product has the keys `id`, `name`, `description`, `price`, `quantity` and `supplier_id`, and a supplier `id`,
-  `name` and `email`, as in the tables. `price` and `quantity` are numbers in the JSON, not strings:
+  `name` and `email`, as in the tables. `price` and `quantity` are numbers in the JSON, not strings. One product, and
+  one supplier, is the object itself, not wrapped in another object such as `{ "supplier": { ... } }`:
 
   ```json
   { "id": 1, "name": "Hammer", "description": "Claw hammer, 500 g", "price": 129, "quantity": 40, "supplier_id": 1 }
+  ```
+
+  ```json
+  { "id": 1, "name": "Tool House", "email": "order@toolhouse.example" }
   ```
 
 - [ ] Every SQL query that uses a value from the user has placeholders (`?`), never a value pasted into the SQL string.
