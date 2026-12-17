@@ -25,5 +25,5 @@ INSERT INTO product(name, description, price, quantity, supplier_id) VALUES
 ("Green T-Shirt", "Plain Green T-Shirt", 150, 22, 1),
 ("Light Blue Jeans", "Light Blue 501 Levi's Original Jeans", 1150, 102, 2),
 ("White Logo Hoodie", "White Hoodie with Levi's logo print", 550, 43, 2),
-("Red / Blue Striped Sweatshirt", "Red and Blue striped knitted sweatshirt", 350, 8, 1),
+("Red / Blue Striped Sweatshirt", "Red and Blue striped knitted sweatshirt", 350, 5, 1),
 ("3 Pack Logo T-Shirt", "3-Pack of signature Levi's logo T-shirts", 500, 11, 2);
