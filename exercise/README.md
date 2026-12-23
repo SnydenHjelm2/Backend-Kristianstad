@@ -42,6 +42,14 @@ Named after the week and in the order to do them: `1-10`, `1-20` ... is week 1. 
 - [5-30 Validate the input: 400 instead of 500](5-30-validate.md)
 - [5-40 PATCH: change only some fields](5-40-patch.md), *optional*, for VG
 
+## Week 6
+
+- [6-10 Passwords with bcrypt: hash, never store](6-10-bcrypt.md), *optional*, for VG
+- [6-20 JSON Web Tokens: sign, read and verify](6-20-jwt.md), *optional*, for VG
+- [6-30 Log in to the film API: a login route and a middleware](6-30-login.md), *optional*, for VG
+- [6-40 Reviews of your own: rows that belong to a user](6-40-own-reviews.md), *optional*, for VG
+- [6-50 Security: a recap, and Helmet](6-50-security.md), *optional*
+
 ## Assignments
 
 Module 2 of the examination. Deadlines and hand-in are in Canvas.
