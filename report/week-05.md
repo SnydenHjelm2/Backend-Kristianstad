@@ -9,3 +9,4 @@ I continued with Assignment 1. I added the DB-drawing to the report. I decided t
 I wrote the VG part of the API. Ran into some trouble and had to think about how I was gonna handle the queries so that both or only one of them were accepted. I took a couple of tries but I succeeded eventually. It was pretty fun and a little challenging. I tried to write it more "pretty" than just making a big and long if - else if statement. I challenged myself and that is always fun to do!
 
 I finished up the report. I added the part about the VG part of the API and also the part on SQL Injection and how the placeholders prevent it.
+

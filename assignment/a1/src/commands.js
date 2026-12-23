@@ -29,6 +29,7 @@ export class ProductCommands extends BaseCommand {
       })
       return `Product ${newId} added`
     } catch (e) {
+      console.log(e)
       return this.fail(`Supplier ${supplier_id} not found`)
     }
   }
