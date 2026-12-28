@@ -8,19 +8,20 @@ import {
   searchFilms,
   updateFilm,
   deleteFilm,
-  getDirector
+  getDirector,
+  patchFilm,
 } from './film.js'
-import { validateFilm } from './validate.js'
+import { validateFilm, validateFilmPatch } from './validate.js'
 
 const router = express.Router()
 
 async function filmError(film) {
-    const error = validateFilm(film);
-    if (error) return error;
+  const error = validateFilm(film)
+  if (error) return error
 
-    if (!(await getDirector(film.director_id))) return `Director ${film.director_id} not found`;
+  if (!(await getDirector(film.director_id))) return `Director ${film.director_id} not found`
 
-    return undefined;
+  return undefined
 }
 
 function toId(value) {
@@ -37,8 +38,8 @@ router.get('/films', async (req, resp) => {
 })
 
 router.post('/films', async (req, resp) => {
-    const error = await filmError(req.body);
-    if (error) return resp.status(400).json({error})
+  const error = await filmError(req.body)
+  if (error) return resp.status(400).json({ error })
   const id = await addFilm(req.body)
   resp.location(`/api/films/${id}`)
   resp.status(201).json(await getFilmById(id))
@@ -58,12 +59,31 @@ router.put('/films/:id', async (req, resp) => {
   const id = toId(req.params.id)
   if (id === undefined) return resp.status(400).json({ error: 'The id must be whole number' })
 
-    const error = await filmError(req.body);
-    if (error) return resp.status(400).json({error})
+  const error = await filmError(req.body)
+  if (error) return resp.status(400).json({ error })
 
   const found = await updateFilm(id, req.body)
   if (found === 0) return resp.status(404).json({ error: `Film ${id} not found` })
 
+  resp.json(await getFilmById(id))
+})
+
+router.patch('/films/:id', async (req, resp) => {
+  const id = toId(req.params.id)
+  if (id === undefined) return resp.status(400).json({ error: 'The id must be whole number' })
+
+  const error = validateFilmPatch(req.body)
+  if (error) return resp.status(400).json({ error })
+
+  if (req.body.director_id !== undefined) {
+    if (!(await getDirector(req.body.director_id)))
+      return resp.status(400).json({ error: `Director ${req.body.director_id} not found` })
+  }
+
+  const affectedRows = await patchFilm(id, req.body)
+  if (affectedRows === 0) return resp.status(404).json({ error: `Film ${id} not found` })
+
+  resp.location(`/api/films/${id}`)
   resp.json(await getFilmById(id))
 })
 

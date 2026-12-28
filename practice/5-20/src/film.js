@@ -41,8 +41,8 @@ export async function getFilmById(id) {
  * @returns {Promise<object|undefined>}
  */
 export async function getDirector(id) {
-    const [rows] = await pool.query("SELECT * FROM director WHERE id = ?", [id])
-    return rows[0];
+  const [rows] = await pool.query('SELECT * FROM director WHERE id = ?', [id])
+  return rows[0]
 }
 /**
  * All directors sorted by name
@@ -90,6 +90,27 @@ export async function updateFilm(id, { title, year, rating, director_id }) {
     'UPDATE film SET title = ?, year = ?, rating = ?, director_id = ? WHERE id = ?',
     [title, year, rating, director_id, id]
   )
+  return result.affectedRows
+}
+
+/**
+ * Change only the fields that are in the object, and give the number of rows it found: 0 when there is no film
+ * with that id.
+ * @param {number} id
+ * @param {object} fields some of title, year, rating and director_id
+ * @returns {Promise<number>}
+ */
+export async function patchFilm(id, fields) {
+  const set = []
+  const values = []
+  for (const column of ['title', 'year', 'rating', 'director_id']) {
+    if (fields[column] !== undefined) {
+      set.push(`${column} = ?`)
+      values.push(fields[column])
+    }
+  }
+  values.push(id)
+  const [result] = await pool.query(`UPDATE film SET ${set.join(', ')} WHERE id = ?`, values)
   return result.affectedRows
 }
 

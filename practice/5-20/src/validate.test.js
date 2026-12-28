@@ -1,6 +1,6 @@
 import { describe, test } from 'node:test'
 import assert from 'node:assert/strict'
-import { validateFilm } from './validate.js'
+import { validateFilm, validateFilmPatch } from './validate.js'
 
 const film = { title: 'Persona', year: 1966, rating: 8.1, director_id: 3 }
 
@@ -36,5 +36,23 @@ describe('validateFilm', () => {
       validateFilm({ ...film, director_id: undefined }),
       'director_id must be a whole number'
     )
+  })
+})
+
+describe('validateFilmPatch', () => {
+  test('one field is enough', () => {
+    assert.equal(validateFilmPatch({ rating: 8.7 }), undefined)
+  })
+
+  test('no field to change', () => {
+    const error = 'Nothing to change: give title, year, rating or director_id'
+    assert.equal(validateFilmPatch({}), error)
+    assert.equal(validateFilmPatch({ colour: 'red' }), error)
+  })
+
+  test('a field that is there is checked', () => {
+    assert.equal(validateFilmPatch({ title: '' }), 'title must not be empty')
+    assert.equal(validateFilmPatch({ year: 'old' }), 'year must be a whole number')
+    assert.equal(validateFilmPatch({ director_id: 1.5 }), 'director_id must be a whole number')
   })
 })
