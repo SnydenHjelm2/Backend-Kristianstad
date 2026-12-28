@@ -16,6 +16,11 @@ echo '--- PUT edit all rows of film'
 curl -s -X 'PUT' -H 'Content-Type: application/json' -d '{"title": "the good movie", "year": 1986, "rating": 8.9, "director_id": 1}' "$url/api/films/7"
 echo
 
+echo '--- PUT edit all rows of film with invalid year'
+curl -s -i -X PUT -H 'Content-Type: application/json'   -d '{"title":"Nobody","year":2000.5,"director_id":1}' localhost:$PORT/api/films/1
+echo
+
+
 echo '--- DELETE a film by its id'
 curl -s -X 'DELETE' "$url/api/films/7"
 echo

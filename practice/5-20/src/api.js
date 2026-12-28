@@ -8,9 +8,20 @@ import {
   searchFilms,
   updateFilm,
   deleteFilm,
+  getDirector
 } from './film.js'
+import { validateFilm } from './validate.js'
 
 const router = express.Router()
+
+async function filmError(film) {
+    const error = validateFilm(film);
+    if (error) return error;
+
+    if (!(await getDirector(film.director_id))) return `Director ${film.director_id} not found`;
+
+    return undefined;
+}
 
 function toId(value) {
   value = parseInt(value)
@@ -26,6 +37,8 @@ router.get('/films', async (req, resp) => {
 })
 
 router.post('/films', async (req, resp) => {
+    const error = await filmError(req.body);
+    if (error) return resp.status(400).json({error})
   const id = await addFilm(req.body)
   resp.location(`/api/films/${id}`)
   resp.status(201).json(await getFilmById(id))
@@ -44,6 +57,9 @@ router.get('/films/:id', async (req, resp) => {
 router.put('/films/:id', async (req, resp) => {
   const id = toId(req.params.id)
   if (id === undefined) return resp.status(400).json({ error: 'The id must be whole number' })
+
+    const error = await filmError(req.body);
+    if (error) return resp.status(400).json({error})
 
   const found = await updateFilm(id, req.body)
   if (found === 0) return resp.status(404).json({ error: `Film ${id} not found` })

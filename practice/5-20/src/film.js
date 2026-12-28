@@ -34,6 +34,16 @@ export async function getFilmById(id) {
   const [rows] = await pool.query('SELECT * FROM film WHERE id = ?', [id])
   return rows[0]
 }
+
+/**
+ * The director with the id, or undefined if there is none.
+ * @param {number} id
+ * @returns {Promise<object|undefined>}
+ */
+export async function getDirector(id) {
+    const [rows] = await pool.query("SELECT * FROM director WHERE id = ?", [id])
+    return rows[0];
+}
 /**
  * All directors sorted by name
  * @returns {Promise<object[]>}
